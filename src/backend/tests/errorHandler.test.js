@@ -1,5 +1,5 @@
 /**
- * Tests unitaires — middleware/errorHandler.js
+ * Tests unitaires — middlewares/errorHandler.js
  *
  * Valide le format de réponse d'erreur, les codes HTTP et la localisation.
  * Lancement : node tests/errorHandler.test.js
@@ -7,9 +7,9 @@
 'use strict';
 
 const assert       = require('assert');
-const errorHandler = require('../middleware/errorHandler');
+const errorHandler = require('../middlewares/errorHandler');
 
-console.log('\n=== Tests middleware/errorHandler.js ===\n');
+console.log('\n=== Tests middlewares/errorHandler.js ===\n');
 
 let passed = 0;
 let failed = 0;

@@ -4,9 +4,10 @@
 Développement d'un site Web vitrine et applicatif, moderne, responsive et accessible.
 
 ## Stack Technique & Standards
-- Front-end : HTML5, Tailwind CSS, JavaScript ES6
+- Front-end : HTML5, CSS natif basé sur les jetons de `/src/ui/tokens/tokens.css`, JavaScript ES6. Pas de Tailwind.
 - Back-end : Node.js (Express) et base de données PostgreSQL
 - Qualité : Accessibilité WCAG AA, design Mobile-First, zéro dépendance inutile.
+- Tests : `npm test` depuis `/src/backend/` (après `npm install`). Aucun linter configuré.
 
 ## Structure des Répertoires
 - `/src/backend/` : Code serveur, API et base de données

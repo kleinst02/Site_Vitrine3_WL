@@ -8,6 +8,6 @@
 - [ ] T-019 : Audit QA global → /.tasks/T-019.md (apres T-008 + T-012 + T-018)
 
 ## Instructions
-Chaque revue produit un rapport dans /.tasks/T-xxx-report.md.
-Statut final : GO ou NO-GO avec liste des corrections a faire.
+Chaque revue rend son rapport en reponse ; l'orchestrateur l'enregistre dans /.tasks/T-xxx-report.md.
+Verdict : APPROUVE ou CORRECTIONS REQUISES avec liste des corrections a faire.
 Signaler l'achevement en cochant la case ci-dessus.
