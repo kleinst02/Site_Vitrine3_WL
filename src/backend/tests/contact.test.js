@@ -24,6 +24,12 @@ const assert = require('assert');
 
 const app = require('../server');
 
+// Le formulaire accepte 3 envois par IP et par heure. Chaque test se présente donc avec
+// sa propre IP, transmise par X-Forwarded-For ; ce réglage ne vaut que pour les tests.
+app.set('trust proxy', 'loopback');
+let visitor = 0;
+const nextIp = () => `203.0.113.${++visitor}`;
+
 // ---------------------------------------------------------------------------
 // Utilitaire HTTP
 // ---------------------------------------------------------------------------
@@ -49,13 +55,13 @@ function request(options, body) {
 
 const BASE = { hostname: 'localhost', port: 3098 };
 
-function postContact(payload) {
+function postContact(payload, ip = nextIp()) {
   return request(
     {
       ...BASE,
       path:    '/api/contact',
       method:  'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', 'X-Forwarded-For': ip },
     },
     payload
   );
@@ -222,7 +228,23 @@ async function runTests() {
   });
 
   // -------------------------------------------------------------------------
-  // 5. Route inexistante sous /api/contact
+  // 5. Limite de 3 envois par IP et par heure
+  // -------------------------------------------------------------------------
+
+  await test('429 au 4e envoi depuis la même IP, sans bloquer les autres', async () => {
+    const ip = nextIp();
+    const invalid = { ...VALID_PAYLOAD, name: '' };
+    for (let i = 0; i < 3; i++) {
+      assert.strictEqual((await postContact(invalid, ip)).status, 400);
+    }
+    const blocked = await postContact(invalid, ip);
+    assert.strictEqual(blocked.status, 429);
+    assert.strictEqual(blocked.body.error.code, 429);
+    assert.strictEqual((await postContact(invalid)).status, 400);
+  });
+
+  // -------------------------------------------------------------------------
+  // 6. Route inexistante sous /api/contact
   // -------------------------------------------------------------------------
 
   await test('GET /api/contact retourne 404 (route non exposée)', async () => {

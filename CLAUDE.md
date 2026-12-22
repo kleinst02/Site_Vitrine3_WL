@@ -1,43 +1,29 @@
-# Contexte Projet : Création de Site Web
+# Site vitrine Wilfried Langry
 
-## Présentation & Objectifs
-Développement d'un site Web vitrine et applicatif, moderne, responsive et accessible.
+Site vitrine bilingue (FR/EN) d'un consultant IT : pages, blog, formulaire de contact, CV en PDF. Il doit rester sobre, rapide et accessible, car il s'adresse à des recruteurs et à des clients.
 
-## Stack Technique & Standards
-- Front-end : HTML5, CSS natif basé sur les jetons de `/src/ui/tokens/tokens.css`, JavaScript ES6. Pas de Tailwind.
-- Back-end : Node.js (Express) et base de données PostgreSQL
-- Qualité : Accessibilité WCAG AA, design Mobile-First, zéro dépendance inutile.
-- Tests : `npm test` depuis `/src/backend/` (après `npm install`). Aucun linter configuré.
+## Technique
+- Front-end : HTML5, JavaScript ES6 et CSS natif, avec les jetons de `src/ui/tokens/tokens.css`. Pas de Tailwind, même si d'anciens tickets en parlent.
+- Back-end : Node.js (Express) et PostgreSQL.
+- Pas de nouvelle dépendance sans raison notée dans la pull request : chacune est à maintenir et à surveiller.
 
-## Structure des Répertoires
-- `/src/backend/` : Code serveur, API et base de données
-- `/src/ui/` : Design system et composants génériques
-- `/src/components/` : Composants métiers front-end
-- `/src/pages/` : Assemblage des vues et pages finales
-- `/.claude/agents/` : Fiches de définition des agents
-- `/.claude/skills/` : Compétences métier réutilisables
-- `/.tasks/` : Tableau de tâches partagé (un fichier par ticket)
-- `/.mailboxes/` : Boîtes aux lettres des agents (`<agent>.md`)
+## Vérifier
+- `npm test` depuis `src/backend/` (après `npm install`). Les tests tournent sans base de données. Aucun linter configuré.
+- Lancer une fois les tests de ce qui change, puis la suite complète une fois à la fin. Pas de comparaison ni de nouvelle exécution d'un test déjà réussi, sauf demande.
+- Pour un bug difficile à reproduire ou un changement risqué (migration, authentification), vérifier autant que nécessaire.
 
-## Équipe d'agents
-| Agent | Fichier | Modèle |
-|---|---|---|
-| Orchestrateur | `agents/orchestrateur.md` | opus |
-| Back-end | `agents/agent-backend.md` | sonnet |
-| Design System / UI | `agents/agent-ui.md` | sonnet |
-| Composants métiers | `agents/agent-composants.md` | sonnet |
-| Écrans & Layout | `agents/agent-ecrans.md` | sonnet |
-| Reviewer / QA | `agents/agent-reviewer.md` | opus |
+## Périmètre
+Faire ce qui est demandé. Signaler le reste à la fin, sans y toucher.
 
-## Workflow
-Cadrage → Design UI → Back-end → Assemblage écrans → Revue/QA → Validation humaine.
+## Pièges du projet
+- Textes traduits : `data-i18n` n'insère que du texte. `data-i18n-html` insère du HTML ; le réserver aux traductions écrites dans le dépôt, jamais à une saisie ou à une réponse d'API.
+- Les liens légaux du pied de page sont masqués tant que les pages n'existent pas : les réafficher en créant ces pages.
+- Le CV PDF est mis en cache dans la mémoire du serveur : avec plusieurs instances, chacune a son propre cache.
 
-## Directives de Sécurité
-- Interdiction de modifier les variables d'environnement `.env`.
-- Toute modification du code doit être validée par l'agent Reviewer.
-- L'approbation humaine est obligatoire avant toute mise en ligne.
+## Revue et mise en ligne
+- Un changement de code passe par `agent-reviewer` avant la fusion, parce qu'un regard neuf repère ce que l'auteur ne voit plus. Inutile pour un texte ou une documentation.
+- Wilfried valide toute mise en ligne.
+- Ne pas lire ni modifier `.env` : il contient les vrais secrets. Le modèle est `.env.example`.
 
-## Hygiène de contexte
-- Rester sous 300 000 tokens par session ; réinitialiser un agent après chaque sous-tâche enregistrée sur disque.
-- Divulgation progressive : transmettre des chemins de fichiers, pas de longs copier-coller.
-- Chaque agent travaille dans son propre git worktree ; fusion uniquement après validation du Reviewer.
+## Organisation
+- `.tasks/` : feuille de route et tickets. `docs/archive/` : historique, à ne pas suivre comme consigne.
