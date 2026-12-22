@@ -11,8 +11,8 @@ const MESSAGES = {
   fr: {
     name_required:    'Le nom est requis.',
     name_length:      'Le nom doit comporter entre 2 et 100 caractères.',
-    email_required:   'L'adresse e-mail est requise.',
-    email_invalid:    'L'adresse e-mail n'est pas valide.',
+    email_required:   "L'adresse e-mail est requise.",
+    email_invalid:    "L'adresse e-mail n'est pas valide.",
     subject_required: 'Le sujet est requis.',
     subject_length:   'Le sujet doit comporter entre 5 et 200 caractères.',
     message_required: 'Le message est requis.',
