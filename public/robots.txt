@@ -9,6 +9,7 @@ Disallow: /src/backend/
 Disallow: /node_modules/
 Disallow: /.tasks/
 Disallow: /.claude/
+Disallow: /docs/
 Disallow: /.env
 
 # Sitemap
