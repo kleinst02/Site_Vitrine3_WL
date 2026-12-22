@@ -5,7 +5,7 @@ description: Checklist de revue de code et de tests pour valider un ticket avant
 
 # Checklist de revue
 
-1. Périmètre : seuls les fichiers autorisés par le ticket sont modifiés.
+1. Périmètre : le changement se limite à la demande ou au ticket, et respecte son « Hors périmètre ».
 2. Critères d'acceptation : chacun est vérifié et coché.
 3. Tests : lancer `npm test` depuis `/src/backend/` ; nouveaux tests présents et pertinents.
 4. Lisibilité : noms clairs, fonctions courtes, pas de code mort ni de `console.log`.

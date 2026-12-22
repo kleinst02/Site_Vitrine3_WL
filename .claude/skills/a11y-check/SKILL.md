@@ -6,7 +6,7 @@ description: Vérifie l'accessibilité WCAG AA d'une page ou d'un composant (cla
 # Contrôle d'accessibilité WCAG AA
 
 1. Navigation clavier complète, focus visible, aucun piège au clavier, ordre logique.
-2. Contrastes : texte ≥ 4,5:1, grand texte et composants ≥ 3:1.
+2. Contrastes : texte ≥ 4,5:1, grand texte, icônes et bordures de champs ≥ 3:1.
 3. Sémantique : landmarks, hiérarchie des titres, listes, boutons vs liens corrects.
 4. Images : `alt` pertinent (vide si décorative) ; icônes cliquables nommées.
 5. Formulaires : labels associés, erreurs annoncées (`aria-live` ou `role="alert"`), champs requis indiqués.
